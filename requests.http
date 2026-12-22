@@ -1,0 +1,23 @@
+### 1. Анализ инцидента
+POST http://localhost:8080/api/v1/incidents/analyze
+Content-Type: application/json
+
+{
+  "equipmentId": "PUMP-42",
+  "description": "Повышенная вибрация и шум при работе насоса",
+  "severity": "HIGH",
+  "shift": "B",
+  "location": "Цех 3"
+}
+
+### 2. Валидация: пустое описание
+POST http://localhost:8080/api/v1/incidents/analyze
+Content-Type: application/json
+
+{
+  "equipmentId": "PUMP-1",
+  "description": ""
+}
+
+### 3. Метрики
+GET http://localhost:8080/actuator/metrics/llm.requests

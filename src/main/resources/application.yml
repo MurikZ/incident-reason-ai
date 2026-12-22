@@ -1,0 +1,24 @@
+server:
+  port: 8080
+
+llm:
+  active-provider: ${LLM_ACTIVE_PROVIDER:internal}
+  providers:
+    openai:
+      base-url: ${OPENAI_BASE_URL:https://api.openai.com}
+      api-key: ${OPENAI_API_KEY:}
+      model: ${OPENAI_MODEL:gpt-4o-mini}
+      retries: 2
+      timeout-ms: 5000
+    internal:
+      base-url: ${INTERNAL_LLM_URL:http://internal-llm.local}
+      api-key: ${INTERNAL_LLM_KEY:}
+      model: ${INTERNAL_LLM_MODEL:internal-v1}
+      retries: 1
+      timeout-ms: 10000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,prometheus
